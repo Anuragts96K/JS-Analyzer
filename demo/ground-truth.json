@@ -1,0 +1,123 @@
+{
+  "description": "Ground truth for the deliberately vulnerable demo app. Every value in `secrets` is planted; every value in `decoys` is a non-secret that a precise scanner must ignore.",
+  "secrets": [
+    {
+      "id": "aes-key-hex",
+      "value": "6f1c2a9b4d8e7f3a5c0b1d2e3f4a5b6c",
+      "ftype": "key_material",
+      "source": "app.js",
+      "note": "AES key embedded as a hex string"
+    },
+    {
+      "id": "aes-iv-hex",
+      "value": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+      "ftype": "iv",
+      "source": "app.js",
+      "note": "AES IV embedded as a hex string"
+    },
+    {
+      "id": "hmac-secret",
+      "value": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+      "ftype": "hmac_key",
+      "source": "app.js",
+      "note": "HMAC-SHA256 signing key"
+    },
+    {
+      "id": "salt",
+      "value": "5d41402abc4b2a76b9719d911017c592",
+      "ftype": "salt",
+      "source": "app.js",
+      "note": "PBKDF2 salt"
+    },
+    {
+      "id": "passphrase",
+      "value": "S3cr3t-Passphrase-For-Demo!",
+      "ftype": "key_material",
+      "source": "app.js",
+      "note": "Human passphrase embedded in the bundle"
+    },
+    {
+      "id": "pem-private-key",
+      "value": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQC7\n-----END PRIVATE KEY-----",
+      "ftype": "private_key",
+      "source": "app.js",
+      "note": "PEM private key pasted into the bundle"
+    },
+    {
+      "id": "base64-atob-key",
+      "value": "c3VwZXItc2VjcmV0LWtleS0xMjM0NTY3OA==",
+      "ftype": "key_material",
+      "source": "app.js",
+      "note": "Base64 key unwrapped with atob()"
+    },
+    {
+      "id": "byte-array-key",
+      "value": "1f 2e 3d 4c 5b 6a 79 88 97 a6 b5 c4 d3 e2 f1 00",
+      "ftype": "key_material",
+      "source": "app.js",
+      "note": "Raw 16-byte key in a Uint8Array"
+    },
+    {
+      "id": "quoted-aes-key",
+      "value": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+      "ftype": "key_material",
+      "source": "app.js",
+      "note": "Quoted object property \"aes-key\""
+    },
+    {
+      "id": "quoted-hmac-secret",
+      "value": "1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f809",
+      "ftype": "hmac_key",
+      "source": "app.js",
+      "note": "Quoted object property \"hmac-secret\""
+    },
+    {
+      "id": "quoted-iv",
+      "value": "0011223344556677",
+      "ftype": "iv",
+      "source": "app.js",
+      "note": "Quoted object property \"iv-value\""
+    },
+    {
+      "id": "inline-hmac-secret",
+      "value": "f0e1d2c3b4a5968778695a4b3c2d1e0f",
+      "ftype": "hmac_key",
+      "source": "index.html",
+      "note": "Secret inside an inline <script> block"
+    }
+  ],
+  "decoys": [
+    "push",
+    "unshift",
+    "shift",
+    "clear",
+    "toString",
+    "characterToGlyph",
+    "advancesForGlyphs",
+    "embedPatternColorSpaces",
+    "hideData",
+    "_setupEncryption",
+    "slides",
+    "active",
+    "current",
+    "swiper-slide-active",
+    "PivotStyleMedium4",
+    "printChart",
+    "downloadPNG",
+    "viewFullscreen",
+    "Psalter_Pahlavi",
+    "Meroitic_Cursive",
+    "banana",
+    "boolean",
+    "/tmp/archive",
+    "http://www.w3.org/2000/svg",
+    "https://fonts.gstatic.com/s/notosans/v42/demo-font.woff2",
+    "https://github.com/twbs/bootstrap/blob/main/LICENSE"
+  ],
+  "expected_algorithms": ["AES", "HMAC", "SHA-256"],
+  "expected_modes": ["CBC", "GCM"],
+  "expected_libraries": ["CryptoJS", "WebCrypto"],
+  "expected_envelopes": ["REQUEST_DATA", "RESPONSE_DATA", "REQUEST_TOKEN"],
+  "expected_endpoints": ["/api/v1/auth/encrypt"],
+  "expected_key_types": ["key_material", "iv", "salt", "hmac_key", "private_key"]
+}

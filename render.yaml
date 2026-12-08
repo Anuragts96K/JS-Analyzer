@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: js-analyzer
+    runtime: python
+    plan: free
+    buildCommand: python -m pip install --upgrade pip
+    startCommand: python app.py --host 0.0.0.0 --port $PORT --no-browser
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.0
+      - key: JSANALYZER_PUBLIC_MODE
+        value: "1"

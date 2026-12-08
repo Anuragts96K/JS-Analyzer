@@ -46,12 +46,23 @@ folder with GitHub Actions. Push the repo to GitHub, then enable
 **Settings → Pages → Build and deployment → Source: GitHub Actions** once; the
 workflow deploys on every push to `main`.
 
-There is no Python backend on GitHub Pages, so the hosted page automatically
+There is no Python backend on GitHub Pages, so by default the hosted page
 falls back to the browser-side scanner (`static/scanner.js`). File, folder,
 HAR, and source-map scans run entirely in the visitor's browser — nothing is
-uploaded. URL scans also run in the browser and therefore only work for
-targets that allow cross-origin reads (CORS); for targets that block them, use
-the local server above, which fetches URLs server-side.
+uploaded. URL scans in that mode only work for targets that allow
+cross-origin reads (CORS).
+
+For reliable hosted URL scanning, deploy the Python backend once (the repo
+includes a Render blueprint, `render.yaml`): create a Web Service / Blueprint
+from this repo on Render, then put the service URL in `HOSTED_API_BASE` in
+`static/app.js` (or share the hosted page with `?api=https://your-backend/`).
+The hosted UI health-checks that backend first and uses it for `/api/scan`
+when reachable; otherwise it stays in browser mode. The deployed service also
+serves the web UI itself at `/`, so its URL can be shared directly as a
+complete web application. The blueprint sets `JSANALYZER_PUBLIC_MODE=1` so
+the hosted scanner refuses loopback/private-address fetches. Note that a
+publicly deployed scanner still fetches arbitrary public URLs server-side, so
+only expose it if that is acceptable for your use.
 
 ---
 
@@ -186,8 +197,9 @@ No code from a scanned target is evaluated, imported, or written to disk.
 
 ```
 JS Analyzer/
-├── app.py                  # start the web UI
+├── app.py                  # start the web UI / backend
 ├── run.bat                 # Windows launcher
+├── render.yaml             # optional one-click backend deployment (Render)
 ├── jsanalyzer/
 │   ├── cli.py              # command line
 │   ├── fetcher.py          # URL, HTML, source map, HAR handling
