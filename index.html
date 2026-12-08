@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JS Analyzer — Crypto Recon</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">JS</span>
+    <div>
+      <h1>JS Analyzer</h1>
+      <p>Static crypto recon for JavaScript bundles</p>
+    </div>
+  </div>
+  <div class="badges">
+    <span class="badge local">100% local</span>
+    <span class="badge">no execution</span>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="panel controls">
+    <div class="panel-head">
+      <h2>Scan target</h2>
+      <button class="linkish" id="clearBtn" type="button">Clear</button>
+    </div>
+
+    <label for="project">Project label</label>
+    <input id="project" type="text" placeholder="e.g. payments-web" autocomplete="off">
+
+    <label for="urls">URLs <span class="hint">one per line</span></label>
+    <textarea id="urls" rows="4" spellcheck="false" placeholder="https://app.example.com&#10;https://app.example.com/static/main.js"></textarea>
+
+    <label>Files</label>
+    <div id="drop" class="drop">
+      <strong>Drop JS / HTML / HAR / MAP files</strong>
+      <span>or choose files below</span>
+      <div class="drop-actions">
+        <button class="ghost" id="pickFiles" type="button">Choose files</button>
+        <button class="ghost" id="pickDir" type="button">Choose folder</button>
+      </div>
+      <input id="fileInput" type="file" multiple hidden accept=".js,.mjs,.cjs,.jsx,.ts,.tsx,.html,.htm,.har,.json,.map,.txt">
+      <input id="dirInput" type="file" multiple hidden webkitdirectory directory>
+    </div>
+    <div id="fileList" class="file-list"></div>
+
+    <details class="options">
+      <summary>Options</summary>
+      <div class="option-grid">
+        <label class="check"><input id="includeInline" type="checkbox" checked> Inline scripts</label>
+        <label class="check"><input id="includeMaps" type="checkbox" checked> Source maps</label>
+        <label class="check"><input id="includeExternal" type="checkbox" checked> External scripts</label>
+        <label class="check"><input id="insecure" type="checkbox"> Skip TLS verify</label>
+        <label class="field">Timeout (s)<input id="timeout" type="number" min="1" max="120" value="20"></label>
+        <label class="field">Max scripts<input id="maxScripts" type="number" min="1" max="200" value="40"></label>
+      </div>
+    </details>
+
+    <button class="primary" id="scanBtn" type="button">Scan</button>
+    <div id="status" class="status" role="status"></div>
+    <div class="note">
+      Use only on applications you are authorized to test. The scanner reads text and never executes JavaScript.
+    </div>
+  </aside>
+
+  <section class="panel results">
+    <div id="empty" class="empty">
+      <div class="empty-icon">⌁</div>
+      <h2>No scan yet</h2>
+      <p>Paste a page URL, a JS bundle URL, or drop local JS/HTML/HAR files. The analyzer will surface algorithms, modes, libraries, keys, IVs, salts, HMAC material, envelope fields, and endpoints.</p>
+    </div>
+
+    <div id="resultsView" hidden>
+      <div class="summary" id="summary"></div>
+
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Filter by name, value, source…" autocomplete="off">
+        <select id="typeFilter"><option value="">All types</option></select>
+        <label class="range">Min confidence <input id="minConf" type="range" min="0" max="1" step="0.05" value="0"><output id="minConfOut">0.00</output></label>
+        <div class="toolbar-actions">
+          <button class="ghost" id="exportJson" type="button">JSON</button>
+          <button class="ghost" id="exportMd" type="button">Markdown</button>
+        </div>
+      </div>
+
+      <div id="findings" class="findings"></div>
+      <div id="noResults" class="empty small-empty" hidden>
+        <h2>No matching findings</h2>
+        <p>Try lowering the confidence threshold or changing the filter.</p>
+      </div>
+      <div id="errors" class="errors"></div>
+    </div>
+  </section>
+</main>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h2 id="modalTitle">Finding</h2>
+      <button class="linkish" id="modalClose" type="button">Close</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="scanner.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
